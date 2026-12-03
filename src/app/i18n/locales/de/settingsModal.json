@@ -1,4 +1,10 @@
 {
+  "basemap": "Basiskarte",
+  "basemaps": {
+    "streets": "Straßenkarte",
+    "hybrid": "Satellit mit Beschriftung",
+    "light": "Helle Karte"
+  },
   "modalHeader": "Optionen",
   "name": "Mapstory Name",
   "description": "Beschreibung",

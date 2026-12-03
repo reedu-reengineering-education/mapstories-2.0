@@ -96,6 +96,12 @@ enum StoryMode {
   TIMELINE
 }
 
+enum StoryBasemap {
+  streets
+  hybrid
+  light
+}
+
 model Story {
   id          String      @id @default(cuid())
   name        String?
@@ -114,6 +120,7 @@ model Story {
   createdAt   DateTime    @default(now()) @map(name: "created_at")
   updatedAt   DateTime    @default(now()) @map(name: "updated_at")
   mode        StoryMode   @default(NORMAL)
+  basemap     StoryBasemap @default(streets)
   lines       Boolean     @default(true)
   stepSuggestions StoryStepSuggestion[] @relation("storySuggestions")
   community   Boolean     @default(false)

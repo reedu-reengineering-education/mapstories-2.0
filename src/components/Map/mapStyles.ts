@@ -1,3 +1,5 @@
+import type { StoryBasemap } from '@prisma/client'
+
 const mapTilerKey = encodeURIComponent(
   process.env.NEXT_PUBLIC_MAPTILER_KEY || '',
 )
@@ -15,7 +17,7 @@ export const MAP_STYLES = {
     label: 'Helle Karte',
     url: 'mapbox://styles/mapbox/light-v11',
   },
-} as const
+} as const satisfies Record<StoryBasemap, { label: string; url: string }>
 
 export type MapStyleName = keyof typeof MAP_STYLES
 

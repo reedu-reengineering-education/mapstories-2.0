@@ -17,12 +17,7 @@ import { applyTheme } from '@/src/helper/applyTheme'
 import StorySourceLayer from './ViewerMap/Layers/StorySourceAndLayer'
 import { ViewerPopup } from './ViewerPopup'
 import { useBreakpoint } from '@/src/lib/hooks/useBreakpoint'
-import {
-  DEFAULT_MAP_STYLE,
-  MAP_STYLES,
-  MapStyleName,
-} from '../Map/mapStyles'
-import BaseMapControl from '../Map/BaseMapControl'
+import { DEFAULT_MAP_STYLE, MAP_STYLES } from '../Map/mapStyles'
 
 type ViewerViewProps = {
   inputStories: (Story & {
@@ -34,9 +29,6 @@ type ViewerViewProps = {
 
 export default function ViewerView({ inputStories }: ViewerViewProps) {
   const mapRef = useRef<MapRef>(null)
-
-  const [selectedMapStyle, setSelectedMapStyle] =
-    useState<MapStyleName>(DEFAULT_MAP_STYLE)
 
   const path = usePathname()
   const storyID = useBoundStore(state => state.storyID)
@@ -63,6 +55,11 @@ export default function ViewerView({ inputStories }: ViewerViewProps) {
   }
   const setViewerStories = useBoundStore(state => state.setViewerStories)
   const stories = useBoundStore(state => state.viewerStories)
+  const viewedStorySlug = path?.split('/story/')[1]?.split('/')[0]
+  const selectedMapStyle =
+    stories.find(
+      story => story.slug === viewedStorySlug || story.id === viewedStorySlug,
+    )?.basemap ?? DEFAULT_MAP_STYLE
 
   // Helper function to safely parse and validate feature
   const parseFeature = (feature: any): GeoJSON.Feature<GeoJSON.Point> | null => {
@@ -461,10 +458,6 @@ export default function ViewerView({ inputStories }: ViewerViewProps) {
       // onMouseMove={onHover}
       ref={mapRef}
     >
-      <BaseMapControl
-        onChange={setSelectedMapStyle}
-        value={selectedMapStyle}
-      /> 
       {pathend2 != 'gallery' && (
         <StorySourceLayer
           geojsons={mapData}

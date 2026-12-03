@@ -1,4 +1,10 @@
 {
+  "basemap": "Basemap",
+  "basemaps": {
+    "streets": "Street map",
+    "hybrid": "Satellite with labels",
+    "light": "Light map"
+  },
   "modalHeader": "Options",
   "name": "Mapstory Name",
   "description": "Description",

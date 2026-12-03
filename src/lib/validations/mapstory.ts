@@ -1,5 +1,5 @@
 // import { Visibility } from '@prisma/client'
-import { StoryMode } from '@prisma/client'
+import { StoryBasemap, StoryMode } from '@prisma/client'
 import * as z from 'zod'
 
 export const createMapstorySchema = z.object({
@@ -16,6 +16,7 @@ export const updateMapstorySchema = z.object({
   themeId: z.string().nullable().optional(),
   lines: z.boolean(),
   community: z.boolean(),
+  basemap: z.nativeEnum(StoryBasemap).optional(),
 })
 
 export const copyMapstorySchema = z.object({

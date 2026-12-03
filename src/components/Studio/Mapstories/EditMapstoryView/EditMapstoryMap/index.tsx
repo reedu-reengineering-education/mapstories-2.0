@@ -1,4 +1,5 @@
 import Map from '@/src/components/Map'
+import { DEFAULT_MAP_STYLE, MAP_STYLES } from '@/src/components/Map/mapStyles'
 import { StoryStep } from '@prisma/client'
 import {
   Layer,
@@ -212,6 +213,7 @@ export default function EditMapstoryMap({
 
   return (
     <Map
+      mapStyle={MAP_STYLES[story?.basemap ?? DEFAULT_MAP_STYLE].url}
       // {...initialViewState}
       // initialViewState={initialViewState}
       {...settings}

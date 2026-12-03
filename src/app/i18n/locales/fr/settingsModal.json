@@ -1,4 +1,10 @@
 {
+  "basemap": "Fond de carte",
+  "basemaps": {
+    "streets": "Carte routière",
+    "hybrid": "Satellite avec libellés",
+    "light": "Carte claire"
+  },
   "name": "Personnaliser Mapstory",
   "description": "Description",
   "private": "Privé",
