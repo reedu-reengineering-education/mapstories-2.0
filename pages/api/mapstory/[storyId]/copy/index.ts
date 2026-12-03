@@ -143,6 +143,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
             ...payload,
             slug: await generateSlug(payload.name),
             ownerId: story?.ownerId,
+            basemap: story.basemap,
             firstStepId: newFirstStepId
           },
         })

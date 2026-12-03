@@ -1,4 +1,10 @@
 {
+  "basemap": "Mapa base",
+  "basemaps": {
+    "streets": "Mapa de calles",
+    "hybrid": "Satélite con etiquetas",
+    "light": "Mapa claro"
+  },
   "name": "Personalizar Mapstory",
   "description": "Descripción",
   "private": "Privado",
