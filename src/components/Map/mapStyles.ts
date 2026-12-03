@@ -7,10 +7,6 @@ export const MAP_STYLES = {
     label: 'Straßenkarte',
     url: 'mapbox://styles/mapbox/streets-v12',
   },
-  satellite: {
-    label: 'Satellit',
-    url: `https://api.maptiler.com/maps/satellite/style.json?key=${mapTilerKey}`,
-  },
   hybrid: {
     label: 'Satellit mit Beschriftung',
     url: `https://api.maptiler.com/maps/hybrid/style.json?key=${mapTilerKey}`,

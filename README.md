@@ -70,7 +70,7 @@ docker compose --profile admin up -d
 
 ### Satellite maps
 
-The satellite and satellite-with-labels views use MapTiler Cloud. Set
+The satellite-with-labels view uses MapTiler Cloud. Set
 `NEXT_PUBLIC_MAPTILER_KEY` in `.env` before starting or building the app.
 Street and light maps still use `NEXT_PUBLIC_MAPBOX_TOKEN`.
 
