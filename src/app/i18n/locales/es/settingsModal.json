@@ -3,7 +3,16 @@
   "basemaps": {
     "streets": "Mapa de calles",
     "hybrid": "Satélite con etiquetas",
-    "light": "Mapa claro"
+    "light": "Mapa claro",
+    "darkmatter": "Mapa oscuro",
+    "pastel": "Mapa pastel",
+    "outdoor": "Mapa de actividades al aire libre",
+    "topo": "Mapa topográfico",
+    "landscape": "Mapa del paisaje",
+    "dataviz": "Visualización de datos",
+    "datavizDark": "Visualización de datos – Oscuro",
+    "winter": "Mapa de invierno",
+    "openstreetmap": "OpenStreetMap"
   },
   "name": "Personalizar Mapstory",
   "description": "Descripción",

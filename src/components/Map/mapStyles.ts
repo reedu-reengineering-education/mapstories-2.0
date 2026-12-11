@@ -17,6 +17,44 @@ export const MAP_STYLES = {
     label: 'Helle Karte',
     url: 'mapbox://styles/mapbox/light-v11',
   },
+  // These styles are validated against the installed Mapbox GL renderer.
+  // Some v4 variants require MapLibre-only properties and multiple sprites.
+  darkmatter: {
+    label: 'Dunkle Karte',
+    url: `https://api.maptiler.com/maps/darkmatter/style.json?key=${mapTilerKey}`,
+  },
+  pastel: {
+    label: 'Pastellkarte',
+    url: `https://api.maptiler.com/maps/pastel/style.json?key=${mapTilerKey}`,
+  },
+  outdoor: {
+    label: 'Outdoor-Karte',
+    url: `https://api.maptiler.com/maps/outdoor/style.json?key=${mapTilerKey}`,
+  },
+  topo: {
+    label: 'Topografische Karte',
+    url: `https://api.maptiler.com/maps/topo/style.json?key=${mapTilerKey}`,
+  },
+  landscape: {
+    label: 'Landschaftskarte',
+    url: `https://api.maptiler.com/maps/landscape-v4/style.json?key=${mapTilerKey}`,
+  },
+  dataviz: {
+    label: 'Datenvisualisierung',
+    url: `https://api.maptiler.com/maps/dataviz-v4/style.json?key=${mapTilerKey}`,
+  },
+  datavizDark: {
+    label: 'Datenvisualisierung – Dunkel',
+    url: `https://api.maptiler.com/maps/dataviz-v4-dark/style.json?key=${mapTilerKey}`,
+  },
+  winter: {
+    label: 'Winterkarte',
+    url: `https://api.maptiler.com/maps/winter/style.json?key=${mapTilerKey}`,
+  },
+  openstreetmap: {
+    label: 'OpenStreetMap',
+    url: `https://api.maptiler.com/maps/openstreetmap/style.json?key=${mapTilerKey}`,
+  },
 } as const satisfies Record<StoryBasemap, { label: string; url: string }>
 
 export type MapStyleName = keyof typeof MAP_STYLES

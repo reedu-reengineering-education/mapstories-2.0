@@ -3,7 +3,16 @@
   "basemaps": {
     "streets": "Straßenkarte",
     "hybrid": "Satellit mit Beschriftung",
-    "light": "Helle Karte"
+    "light": "Helle Karte",
+    "darkmatter": "Dunkle Karte",
+    "pastel": "Pastellkarte",
+    "outdoor": "Outdoor-Karte",
+    "topo": "Topografische Karte",
+    "landscape": "Landschaftskarte",
+    "dataviz": "Datenvisualisierung",
+    "datavizDark": "Datenvisualisierung – Dunkel",
+    "winter": "Winterkarte",
+    "openstreetmap": "OpenStreetMap"
   },
   "modalHeader": "Optionen",
   "name": "Mapstory Name",
