@@ -21,6 +21,8 @@ export const authOptions: NextAuthOptions = {
     EmailProvider({
       from: process.env.SMTP_FROM,
       sendVerificationRequest: async ({ identifier, url, provider }) => {
+        console.info(`[auth] Login-Link für ${identifier}: ${url}`)
+
         const transporter = nodemailer.createTransport({
           host: process.env.SMTP_HOST,
           port: 587,

@@ -1,0 +1,10 @@
+ALTER TYPE "StoryBasemap" ADD VALUE 'maptilerStreets';
+ALTER TYPE "StoryBasemap" ADD VALUE 'darkmatter';
+ALTER TYPE "StoryBasemap" ADD VALUE 'pastel';
+ALTER TYPE "StoryBasemap" ADD VALUE 'outdoor';
+ALTER TYPE "StoryBasemap" ADD VALUE 'topo';
+ALTER TYPE "StoryBasemap" ADD VALUE 'landscape';
+ALTER TYPE "StoryBasemap" ADD VALUE 'dataviz';
+ALTER TYPE "StoryBasemap" ADD VALUE 'datavizDark';
+ALTER TYPE "StoryBasemap" ADD VALUE 'winter';
+ALTER TYPE "StoryBasemap" ADD VALUE 'openstreetmap';

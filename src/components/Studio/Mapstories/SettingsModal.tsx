@@ -26,6 +26,10 @@ import {
   SelectValue,
 } from '../../Elements/Select'
 import { applyTheme } from '@/src/helper/applyTheme'
+import {
+  DEFAULT_MAP_STYLE,
+  MAP_STYLE_ENTRIES,
+} from '@/src/components/Map/mapStyles'
 // import { useUIStore } from '@/src/lib/store/ui'
 // import { useS3Upload } from "next-s3-upload";
 
@@ -145,6 +149,29 @@ export default function SettingsModal({
               {...register('description')}
             ></Textarea>
 
+            <Spacer />
+            <InputLabel htmlFor="story-basemap">
+              {t('settingsModal:basemap')}
+            </InputLabel>
+            <Controller
+              control={control}
+              defaultValue={story.basemap ?? DEFAULT_MAP_STYLE}
+              name="basemap"
+              render={({ field: { onChange, value, ref } }) => (
+                <Select onValueChange={onChange} value={value}>
+                  <SelectTrigger id="story-basemap" ref={ref}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {MAP_STYLE_ENTRIES.map(([name]) => (
+                      <SelectItem key={name} value={name}>
+                        {t(`settingsModal:basemaps.${name}`)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
             <Spacer />
             <InputLabel>Modus</InputLabel>
             <p className="rounded bg-zinc-100 p-2 text-xs text-zinc-700">

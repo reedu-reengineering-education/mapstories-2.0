@@ -1,4 +1,19 @@
 {
+  "basemap": "Basemap",
+  "basemaps": {
+    "streets": "Street map",
+    "hybrid": "Satellite with labels",
+    "light": "Light map",
+    "darkmatter": "Dark map",
+    "pastel": "Pastel map",
+    "outdoor": "Outdoor map",
+    "topo": "Topographic map",
+    "landscape": "Landscape map",
+    "dataviz": "Data visualization",
+    "datavizDark": "Data visualization – Dark",
+    "winter": "Winter map",
+    "openstreetmap": "OpenStreetMap"
+  },
   "modalHeader": "Options",
   "name": "Mapstory Name",
   "description": "Description",

@@ -17,6 +17,7 @@ import { applyTheme } from '@/src/helper/applyTheme'
 import StorySourceLayer from './ViewerMap/Layers/StorySourceAndLayer'
 import { ViewerPopup } from './ViewerPopup'
 import { useBreakpoint } from '@/src/lib/hooks/useBreakpoint'
+import { DEFAULT_MAP_STYLE, MAP_STYLES } from '../Map/mapStyles'
 
 type ViewerViewProps = {
   inputStories: (Story & {
@@ -54,6 +55,11 @@ export default function ViewerView({ inputStories }: ViewerViewProps) {
   }
   const setViewerStories = useBoundStore(state => state.setViewerStories)
   const stories = useBoundStore(state => state.viewerStories)
+  const viewedStorySlug = path?.split('/story/')[1]?.split('/')[0]
+  const selectedMapStyle =
+    stories.find(
+      story => story.slug === viewedStorySlug || story.id === viewedStorySlug,
+    )?.basemap ?? DEFAULT_MAP_STYLE
 
   // Helper function to safely parse and validate feature
   const parseFeature = (feature: any): GeoJSON.Feature<GeoJSON.Point> | null => {
@@ -447,6 +453,7 @@ export default function ViewerView({ inputStories }: ViewerViewProps) {
     <Map
       // cursor={cursor}
       interactiveLayerIds={interactiveLayerIds}
+      mapStyle={MAP_STYLES[selectedMapStyle].url}
       onLoad={onMapLoad}
       // onMouseMove={onHover}
       ref={mapRef}
