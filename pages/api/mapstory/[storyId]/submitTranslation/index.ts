@@ -5,6 +5,7 @@ import { withMethods } from '@/src/lib/apiMiddlewares/withMethods'
 import { withMapstory } from '@/src/lib/apiMiddlewares/withMapstory'
 import { db } from '@/src/lib/db'
 import { sendTranslationSubmittedMail } from '@/src/lib/sendTranslationSubmittedMail'
+import { getSiteBaseUrl } from '@/src/lib/site'
 
 // The translator (owner of the draft) submits it to the original author.
 async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -15,7 +16,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
       include: {
         owner: { select: { name: true, email: true } },
         translationOf: {
-          select: { id: true, name: true, owner: { select: { email: true } } },
+          select: { id: true, name: true, site: true, owner: { select: { email: true } } },
         },
       },
     })
@@ -37,10 +38,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
     const authorEmail = draft.translationOf.owner?.email
     if (authorEmail) {
-      const proto = (req.headers['x-forwarded-proto'] as string) ?? 'https'
-      const baseUrl = req.headers.host
-        ? `${proto}://${req.headers.host}`
-        : process.env.NEXTAUTH_URL
+      const baseUrl = getSiteBaseUrl(draft.translationOf.site)
       await sendTranslationSubmittedMail({
         to: authorEmail,
         storyName: draft.translationOf.name ?? '',

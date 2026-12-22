@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next'
+import { TranslationStatus } from '@prisma/client'
 
 import { withMethods } from '@/src/lib/apiMiddlewares/withMethods'
 import { db } from '@/src/lib/db'
@@ -50,6 +51,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
           name: true,
           ownerId: true,
           isTranslation: true,
+          translationStatus: true,
         },
       })
 
@@ -75,6 +77,15 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
           topic: _topic,
           ...rest
         } = payload
+        data = rest
+      }
+
+      if (
+        storyToUpdate.translationStatus &&
+        storyToUpdate.translationStatus !== TranslationStatus.APPROVED
+      ) {
+        // community translation drafts stay private until the author approves them
+        const { visibility: _visibility, community: _community, ...rest } = data
         data = rest
       }
 

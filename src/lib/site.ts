@@ -34,6 +34,18 @@ export function isBfdwHostname(hostname?: string | null): boolean {
   return matchesBfdwDomain(hostname.split(':')[0].toLowerCase())
 }
 
+// Absolute base URL (no trailing slash) for links in outgoing mails. Built only
+// from server config — never from the request's Host header, which the client
+// controls. BFDW reuses NEXTAUTH_URL's protocol and port with BFDW_DOMAIN as
+// host, so local setups like http://bfdw.localhost:3000 keep working.
+export function getSiteBaseUrl(site: Site): string {
+  const base = new URL(process.env.NEXTAUTH_URL as string)
+  if (site === Site.BFDW && BFDW_DOMAIN) {
+    base.hostname = BFDW_DOMAIN
+  }
+  return base.origin
+}
+
 export const adminRoleForSite: Record<Site, 'ADMIN' | 'SITE_ADMIN_BFDW'> = {
   MAIN: 'ADMIN',
   BFDW: 'SITE_ADMIN_BFDW',
