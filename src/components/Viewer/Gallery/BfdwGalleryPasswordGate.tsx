@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { isAxiosError } from 'axios'
 import { Input } from '@/src/components/Elements/Input'
 import { Button } from '@/src/components/Elements/Button'
 import { useTranslation } from '@/src/app/i18n/client'
@@ -15,19 +16,30 @@ export function BfdwGalleryPasswordGate({ lng }: Props) {
   const { t } = useTranslation(lng, 'gallery')
   const router = useRouter()
   const [password, setPassword] = useState('')
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<
+    { type: 'wrong' } | { type: 'rateLimited'; minutes: number } | null
+  >(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setError(false)
+    setError(null)
 
     try {
       await unlockBfdwGallery(password)
       router.refresh()
-    } catch {
-      setError(true)
+    } catch (err) {
+      if (isAxiosError(err) && err.response?.status === 429) {
+        const retryAfterSeconds = Number(err.response.headers['retry-after'])
+        const minutes =
+          Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+            ? Math.ceil(retryAfterSeconds / 60)
+            : 15
+        setError({ type: 'rateLimited', minutes })
+      } else {
+        setError({ type: 'wrong' })
+      }
       setIsSubmitting(false)
     }
   }
@@ -50,7 +62,9 @@ export function BfdwGalleryPasswordGate({ lng }: Props) {
         />
         {error && (
           <p className="pb-2 text-sm text-red-600">
-            {t('gallery_password_error')}
+            {error.type === 'rateLimited'
+              ? t('gallery_password_rate_limited', { count: error.minutes })
+              : t('gallery_password_error')}
           </p>
         )}
         <Button disabled={isSubmitting} isLoading={isSubmitting} type="submit">

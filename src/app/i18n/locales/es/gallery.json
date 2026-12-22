@@ -5,6 +5,8 @@
   "gallery_password_placeholder": "Contraseña",
   "gallery_password_submit": "Confirmar",
   "gallery_password_error": "Contraseña incorrecta. Inténtalo de nuevo.",
+  "gallery_password_rate_limited_one": "Demasiados intentos fallidos. Espera {{count}} minuto antes de volver a intentarlo.",
+  "gallery_password_rate_limited_other": "Demasiados intentos fallidos. Espera {{count}} minutos antes de volver a intentarlo.",
   "gallery_eyebrow": "Galería",
   "gallery_title": "Mapstories destacadas",
   "gallery_intro": "Aquí presentamos Mapstories seleccionadas por el equipo de Mapstories: historias que muestran de forma especialmente clara las conexiones globales.",

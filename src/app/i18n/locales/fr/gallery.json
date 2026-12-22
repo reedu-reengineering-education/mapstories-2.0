@@ -5,6 +5,8 @@
   "gallery_password_placeholder": "Mot de passe",
   "gallery_password_submit": "Valider",
   "gallery_password_error": "Mot de passe incorrect. Veuillez réessayer.",
+  "gallery_password_rate_limited_one": "Trop de tentatives incorrectes. Veuillez patienter {{count}} minute avant de réessayer.",
+  "gallery_password_rate_limited_other": "Trop de tentatives incorrectes. Veuillez patienter {{count}} minutes avant de réessayer.",
   "gallery_eyebrow": "Galerie",
   "gallery_title": "Mapstories à la une",
   "gallery_intro": "Nous présentons ici des Mapstories sélectionnées par l'équipe Mapstories – des histoires qui rendent les liens mondiaux particulièrement concrets.",

@@ -5,6 +5,8 @@
   "gallery_password_placeholder": "Passwort",
   "gallery_password_submit": "Bestätigen",
   "gallery_password_error": "Falsches Passwort. Bitte versuche es erneut.",
+  "gallery_password_rate_limited_one": "Zu viele falsche Versuche. Bitte warte {{count}} Minute, bevor du es erneut versuchst.",
+  "gallery_password_rate_limited_other": "Zu viele falsche Versuche. Bitte warte {{count}} Minuten, bevor du es erneut versuchst.",
   "gallery_eyebrow": "Galerie",
   "gallery_title": "Ausgewählte Mapstories",
   "gallery_intro": "Hier stellen wir Mapstories vor, die das Mapstories-Team ausgewählt hat – Geschichten, die globale Zusammenhänge besonders anschaulich erzählen.",

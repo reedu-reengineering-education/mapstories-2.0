@@ -4,12 +4,11 @@ import { LangSwitcher } from '@/src/components/LangSwitcher'
 import { InverseNavbar } from '@/src/components/Layout/InverseNavbar'
 import ViewerView from '@/src/components/Viewer/ViewerView'
 import { BfdwGalleryPasswordGate } from '@/src/components/Viewer/Gallery/BfdwGalleryPasswordGate'
-import { BFDW_GALLERY_UNLOCK_COOKIE } from '@/src/lib/bfdwGallery'
+import { isBfdwGalleryUnlocked } from '@/src/lib/bfdwGallery.server'
 import { db } from '@/src/lib/db'
 import { getCurrentSite } from '@/src/lib/site.server'
 import { getCurrentUser } from '@/src/lib/session'
 import { User } from '@prisma/client'
-import { cookies } from 'next/headers'
 import Link from 'next/link'
 
 const countStories = async (userId: User['id']) => {
@@ -56,20 +55,6 @@ const getCertifiedMapstories = async (array: Array<string>) => {
 interface ViewerLayoutProps {
   children?: React.ReactNode
   params: { filter: string; lng: string }
-}
-
-async function isBfdwGalleryUnlocked(userId?: string) {
-  if (cookies().get(BFDW_GALLERY_UNLOCK_COOKIE)?.value === '1') {
-    return true
-  }
-  if (!userId) {
-    return false
-  }
-  const dbUser = await db.user.findUnique({
-    where: { id: userId },
-    select: { bfdwGalleryUnlocked: true },
-  })
-  return dbUser?.bfdwGalleryUnlocked ?? false
 }
 
 export default async function ViewerLayout({

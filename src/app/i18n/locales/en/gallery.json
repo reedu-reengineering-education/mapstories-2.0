@@ -5,6 +5,8 @@
   "gallery_password_placeholder": "Password",
   "gallery_password_submit": "Submit",
   "gallery_password_error": "Wrong password. Please try again.",
+  "gallery_password_rate_limited_one": "Too many wrong attempts. Please wait {{count}} minute before trying again.",
+  "gallery_password_rate_limited_other": "Too many wrong attempts. Please wait {{count}} minutes before trying again.",
   "gallery_eyebrow": "Gallery",
   "gallery_title": "Featured Mapstories",
   "gallery_intro": "Here we showcase Mapstories selected by the Mapstories team – stories that make global connections especially tangible.",

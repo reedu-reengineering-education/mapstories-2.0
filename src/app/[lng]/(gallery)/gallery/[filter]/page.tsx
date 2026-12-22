@@ -1,4 +1,5 @@
 import { GalleryList } from '@/src/components/Viewer/Gallery/GalleryList'
+import { isBfdwGalleryLocked } from '@/src/lib/bfdwGallery.server'
 import { db } from '@/src/lib/db'
 import { getCurrentSite } from '@/src/lib/site.server'
 import { Metadata } from 'next/types'
@@ -46,6 +47,10 @@ export const metadata: Metadata = {
 }
 
 export default async function GalleryPage() {
+  if (await isBfdwGalleryLocked()) {
+    return null
+  }
+
   const site = getCurrentSite()
 
   // First try to get gallery stories from database
