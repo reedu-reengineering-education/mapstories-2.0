@@ -1,5 +1,5 @@
 import { Site } from '@prisma/client'
-import { getBfdwTopic } from './bfdwTopics'
+import { getTopicColor } from './bfdwTopics'
 
 export const STANDARD_THEME = {
   name: 'Standard',
@@ -33,12 +33,7 @@ export function getBaseThemeForSite(site: Site) {
 export const ROUTE_COLOR = STANDARD_THEME.button_color
 
 // route color of a story: the color of its topic area (Themenbereich) if it
-// has one, otherwise ROUTE_COLOR
+// has one, otherwise gray
 export function getRouteColor(topic?: string | null) {
-  return getBfdwTopic(topic)?.color ?? ROUTE_COLOR
-}
-
-// accent color for map elements (story markers / route) of a site
-export function getSiteAccent(site: Site) {
-  return getBaseThemeForSite(site).button_color
+  return getTopicColor(topic)
 }

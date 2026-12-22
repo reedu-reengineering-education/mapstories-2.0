@@ -11,10 +11,8 @@ import useMedia from '@/src/lib/api/media/useMedia'
 import { useTranslation } from '@/src/app/i18n/client'
 import { fallbackLng, languages } from '@/src/app/i18n/settings'
 import { useBoundStore } from '@/src/lib/store/store'
-import { getBfdwTopic } from '@/src/lib/bfdwTopics'
+import { getBfdwTopic, getTopicColor } from '@/src/lib/bfdwTopics'
 import { useIsBfdwSite } from '@/src/lib/hooks/useIsBfdwSite'
-
-const DEFAULT_ACCENT = '#18325b'
 
 // Card dimensions in px. The card layout is fixed (16:9 image, 2-line title)
 // so the gallery can compute overlaps and stack layouts without measuring.
@@ -25,17 +23,12 @@ export function getGalleryCardSize(viewportWidth: number) {
   return { width, height }
 }
 
-// Stories are colored by their topic area, otherwise by their theme.
+// Stories are colored by their topic area, gray if they have none.
 export function getStoryAccent(story?: {
   theme?: Theme | null
   topic?: string | null
 }) {
-  const topic = getBfdwTopic(story?.topic)
-  if (topic) {
-    return topic.color
-  }
-  const theme = story?.theme
-  return theme?.button_color || theme?.border || DEFAULT_ACCENT
+  return getTopicColor(story?.topic)
 }
 
 type StepWithContent = StoryStep & { content: SlideContent[] }
@@ -59,7 +52,9 @@ type Props = {
 
 // First image of the title slide, otherwise the first image of any step.
 function findPreviewImage(story: Props['story']): SlideContent | undefined {
-  const isImage = (c: SlideContent) => c.type === 'IMAGE'
+  // uploaded images (S3) and images embedded via external URL
+  const isImage = (c: SlideContent) =>
+    c.type === 'IMAGE' || c.type === 'EXTERNALIMAGE'
   const fromFirstStep = story.firstStep?.content?.find(isImage)
   if (fromFirstStep) {
     return fromFirstStep
@@ -111,6 +106,13 @@ export function GalleryStoryMarker({
       try {
         const media = (await getMedia(previewContent.mediaId)) as Media
         if (!media?.id) {
+          return
+        }
+        // external images are not stored in S3, their URL is kept on the media
+        if (previewContent.type === 'EXTERNALIMAGE') {
+          if (!cancelled && media.url) {
+            setImageUrl(media.url)
+          }
           return
         }
         objectUrl = await getS3Image(media)

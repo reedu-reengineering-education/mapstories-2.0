@@ -12,14 +12,14 @@ export const BFDW_TOPICS = [
   {
     key: 'GESCHLECHTERGERECHTIGKEIT',
     label: 'Geschlechter-Gerechtigkeit',
-    color: '#8e24aa',
+    color: '#7b1fa2',
   },
   {
     key: 'AGRAROEKOLOGIE_NAHRUNG',
     label: 'Agrarökologie und Recht auf Nahrung',
     color: '#a0661b',
   },
-  { key: 'PSYCHOSOZIALES', label: 'Psychosoziale Themen', color: '#d81b60' },
+  { key: 'PSYCHOSOZIALES', label: 'Psychosoziale Themen', color: '#0288d1' },
   { key: 'FRIEDENSFOERDERUNG', label: 'Friedensförderung', color: '#00897b' },
   { key: 'FLUCHT_MIGRATION', label: 'Flucht & Migration', color: '#ef6c00' },
   {
@@ -42,6 +42,14 @@ export const BFDW_TOPIC_KEYS = BFDW_TOPICS.map(t => t.key) as [
   BfdwTopicKey,
   ...BfdwTopicKey[],
 ]
+
+// color of stories without a topic area
+export const NO_TOPIC_COLOR = '#9e9e9e'
+
+// color of a topic area, gray if the story has none
+export function getTopicColor(key?: string | null) {
+  return getBfdwTopic(key)?.color ?? NO_TOPIC_COLOR
+}
 
 export function getBfdwTopic(key?: string | null): BfdwTopic | undefined {
   return key ? BFDW_TOPICS.find(t => t.key === key) : undefined
