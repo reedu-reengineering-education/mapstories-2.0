@@ -7,7 +7,7 @@
     "dev:network": "next dev -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src pages middleware.ts",
     "prepare": "husky install",
     "email": "email dev",
     "postinstall": "prisma generate"

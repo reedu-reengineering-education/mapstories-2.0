@@ -34,7 +34,9 @@ function getActiveEntry(ip: string, now: number) {
 function recordFailure(ip: string, now: number) {
   // Drop expired entries so the map cannot grow without bound.
   failedAttempts.forEach((entry, key) => {
-    if (entry.resetAt <= now) failedAttempts.delete(key)
+    if (entry.resetAt <= now) {
+      failedAttempts.delete(key)
+    }
   })
   const entry = getActiveEntry(ip, now)
   if (entry) {
