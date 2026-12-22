@@ -9,7 +9,7 @@ import { Fragment, useEffect, useState } from 'react'
 // import { useUIStore } from '@/src/lib/store/ui'
 import { Route } from '@/src/types/Routes'
 import { useBoundStore } from '@/src/lib/store/store'
-import { LogoWithTextTransparent } from './MapstoriesLogo'
+import { SiteLogoTransparent } from './SiteLogo'
 import { User } from 'next-auth'
 import { LangSwitcher } from '../LangSwitcher'
 import { UserAccountNav } from '../Auth/UserAccountNav'
@@ -70,10 +70,8 @@ export function InverseNavbar({
           className="relative hidden items-center space-x-2 text-zinc-50 lg:flex"
           href="/"
         >
-          <LogoWithTextTransparent />
-          <span className="absolute -bottom-1 -right-8 -rotate-[17deg] font-bold text-primary">
-            BETA
-          </span>
+          <SiteLogoTransparent />
+
         </Link>
         {routes?.length ? (
           <nav className="hidden gap-6 lg:flex">
@@ -82,7 +80,7 @@ export function InverseNavbar({
                 {!item.disabled && (
                   <Link
                     className={cx(
-                      'flex items-center text-lg font-semibold sm:text-sm',
+                      'flex items-center text-lg font-semibold sm:text-sm transition-colors hover:text-[var(--button-color)]',
                       item.href.includes(`/${segment}`)
                         ? 'text-slate-50'
                         : 'text-slate-100',
@@ -111,10 +109,8 @@ export function InverseNavbar({
           className="relative items-center space-x-2 text-zinc-50 lg:hidden"
           href="/"
         >
-          <LogoWithTextTransparent />
-          <span className="absolute -bottom-1 -right-8 hidden -rotate-[17deg] font-bold text-primary lg:flex">
-            BETA
-          </span>
+          <SiteLogoTransparent />
+
         </Link>
         {showMobileMenu && (
           <MobileNav routes={routes} user={user}>
@@ -139,10 +135,10 @@ function MobileNav({
   return (
     <div
       className={cx(
-        'animate-in slide-in-from-bottom-80 fixed inset-0 top-16 grid h-[calc(100vh-4rem)] w-[40%] grid-flow-row auto-rows-max overflow-hidden p-6 pb-32 lg:hidden',
+        'animate-in slide-in-from-bottom-80 fixed inset-0 top-16 z-[9999] grid h-[calc(100vh-4rem)] w-[50%] grid-flow-row auto-rows-max  p-6 pb-32 lg:hidden',
       )}
     >
-      <div className="relative grid gap-6 rounded-md bg-white p-4">
+      <div className="re-basic-box relative grid gap-6 bg-white p-4">
         <nav className="grid grid-flow-row auto-rows-max text-sm">
           <div className="flex flex-row gap-6">
             <LangSwitcher />
