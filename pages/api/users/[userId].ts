@@ -9,6 +9,7 @@ import { authOptions } from '@/src/lib/auth'
 import { withCurrentUser } from '@/src/lib/apiMiddlewares/withCurrentUser'
 import { withMethods } from '@/src/lib/apiMiddlewares/withMethods'
 import { sendConfirmationRequest } from '@/src/lib/sendChangeEmailMail'
+import { getSiteBaseUrl, getSiteFromHost } from '@/src/lib/site'
 
 // Schema, das explizit KEIN role zulässt
 const selfUpdateSchema = userUpdateSchema
@@ -57,7 +58,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
         }
 
         sendConfirmationRequest({
-          url: req.headers.host + '/confirmMail?token=' + token,
+          url: `${getSiteBaseUrl(getSiteFromHost(req.headers.host))}/confirmMail?token=${token}`,
           identifier: payload.email,
           token: token,
         })
