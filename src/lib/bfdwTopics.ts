@@ -1,3 +1,5 @@
+import { Site } from '@prisma/client'
+
 // Topic areas ("Themenbereiche") a story can belong to (originally defined
 // for BFDW, available on all sites). Each topic has its own color so stories
 // can be told apart at a glance in the gallery.
@@ -43,12 +45,19 @@ export const BFDW_TOPIC_KEYS = BFDW_TOPICS.map(t => t.key) as [
   ...BfdwTopicKey[],
 ]
 
-// color of stories without a topic area
+// color of BFDW stories without a topic area
 export const NO_TOPIC_COLOR = '#9e9e9e'
 
-// color of a topic area, gray if the story has none
-export function getTopicColor(key?: string | null) {
-  return getBfdwTopic(key)?.color ?? NO_TOPIC_COLOR
+// color of a topic area. Stories without one are gray on BFDW; on other sites
+// undefined is returned so the caller keeps the theme / standard color.
+export function getTopicColor(
+  key: string | null | undefined,
+  site: Site,
+): string | undefined {
+  return (
+    getBfdwTopic(key)?.color ??
+    (site === Site.BFDW ? NO_TOPIC_COLOR : undefined)
+  )
 }
 
 export function getBfdwTopic(key?: string | null): BfdwTopic | undefined {

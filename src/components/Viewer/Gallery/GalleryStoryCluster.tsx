@@ -1,6 +1,8 @@
 'use client'
 
 import { KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { Site } from '@prisma/client'
+import { useIsBfdwSite } from '@/src/lib/hooks/useIsBfdwSite'
 import { ErrorBoundary } from '@/src/components/ErrorBoundary'
 import { GalleryStoryMarker, getStoryAccent } from './GalleryStoryMarker'
 
@@ -91,6 +93,7 @@ export function GalleryStoryCluster(props: Props) {
     enteringFromStoryId,
   } = props
   const [expanded, setExpanded] = useState(false)
+  const site = useIsBfdwSite() ? Site.BFDW : Site.MAIN
   const openTimer = useRef<ReturnType<typeof setTimeout>>()
   const closeTimer = useRef<ReturnType<typeof setTimeout>>()
 
@@ -219,7 +222,7 @@ export function GalleryStoryCluster(props: Props) {
           width="1"
         >
           {members.map((m, i) => {
-            const color = getStoryAccent(m.story)
+            const color = getStoryAccent(m.story, site)
             const [dx, dy] = m.offset
             const active = hoveredStoryId === m.story.id
             return (

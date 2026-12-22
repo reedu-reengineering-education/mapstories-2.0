@@ -1,6 +1,6 @@
 'use client'
 
-import { SlideContent, Story, StoryStep, Theme } from '@prisma/client'
+import { Site, SlideContent, Story, StoryStep, Theme } from '@prisma/client'
 import {
   Fragment,
   useCallback,
@@ -38,7 +38,9 @@ import { getSiteFromHost } from '@/src/lib/site'
 import {
   getBaseThemeForSite,
   getRouteColor,
+  getSiteAccent,
 } from '@/src/lib/theme'
+import { useIsBfdwSite } from '@/src/lib/hooks/useIsBfdwSite'
 import { ErrorBoundary } from '@/src/components/ErrorBoundary'
 import { navigateToStep } from '@/src/lib/viewerNavigation'
 
@@ -177,6 +179,9 @@ function ViewerViewInner({ inputStories }: ViewerViewProps) {
   const mapRef = useRef<MapRef>(null)
 
   const path = usePathname()
+  // site the viewer is served on: decides the color of stories without a
+  // topic area (gray on BFDW, theme / standard color elsewhere)
+  const site = useIsBfdwSite() ? Site.BFDW : Site.MAIN
   const storyID = useBoundStore(state => state.storyID)
   const setStoryID = useBoundStore(state => state.setStoryID)
   const selectedStepIndex = useBoundStore(state => state.selectedStepIndex)
@@ -522,7 +527,7 @@ function ViewerViewInner({ inputStories }: ViewerViewProps) {
             key: Date.now(),
             lng: anchor.lng,
             lat: anchor.lat,
-            color: getStoryAccent(anchor.story),
+            color: getStoryAccent(anchor.story, site),
           })
         }
       }, entranceStart),
@@ -789,8 +794,8 @@ function ViewerViewInner({ inputStories }: ViewerViewProps) {
       return {
         storyId: story.id,
         stations,
-        color: getStoryAccent(story),
-        lineColor: getRouteColor(story.topic),
+        color: getStoryAccent(story, site),
+        lineColor: getRouteColor(story.topic, site),
       }
     } catch (e) {
       console.warn('Could not build story path preview:', e)
@@ -806,16 +811,20 @@ function ViewerViewInner({ inputStories }: ViewerViewProps) {
     navigateToStep(station.position as number)
   }
 
-  // markers of the opened story: color of its topic area, else gray
+  // markers of the opened story: color of its topic area, else gray on BFDW
+  // and the standard MapStories color on other sites
   const storyAccent = useMemo(
-    () => getTopicColor(stories?.find(s => s?.id === storyID)?.topic),
-    [stories, storyID],
+    () =>
+      getTopicColor(stories?.find(s => s?.id === storyID)?.topic, site) ??
+      getSiteAccent(site),
+    [stories, storyID, site],
   )
 
-  // route of the opened story: color of its topic area, else gray
+  // route of the opened story: color of its topic area, else gray on BFDW
+  // and the standard route color on other sites
   const storyRouteColor = useMemo(
-    () => getRouteColor(stories?.find(s => s?.id === storyID)?.topic),
-    [stories, storyID],
+    () => getRouteColor(stories?.find(s => s?.id === storyID)?.topic, site),
+    [stories, storyID, site],
   )
 
   // story currently hovered in the gallery
@@ -1155,7 +1164,7 @@ function ViewerViewInner({ inputStories }: ViewerViewProps) {
                         id: a.id,
                         lng: a.lng,
                         lat: a.lat,
-                        color: getStoryAccent(a.story),
+                        color: getStoryAccent(a.story, site),
                       }),
                   },
                 ]

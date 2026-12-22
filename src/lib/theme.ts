@@ -33,7 +33,12 @@ export function getBaseThemeForSite(site: Site) {
 export const ROUTE_COLOR = STANDARD_THEME.button_color
 
 // route color of a story: the color of its topic area (Themenbereich) if it
-// has one, otherwise gray
-export function getRouteColor(topic?: string | null) {
-  return getTopicColor(topic)
+// has one, otherwise gray on BFDW and ROUTE_COLOR on other sites
+export function getRouteColor(topic: string | null | undefined, site: Site) {
+  return getTopicColor(topic, site) ?? ROUTE_COLOR
+}
+
+// accent color for map elements (story markers) of a site
+export function getSiteAccent(site: Site) {
+  return getBaseThemeForSite(site).button_color
 }

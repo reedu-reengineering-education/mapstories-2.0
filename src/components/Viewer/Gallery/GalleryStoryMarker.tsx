@@ -3,7 +3,14 @@
 import { KeyboardEvent, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { PlayIcon } from '@heroicons/react/24/solid'
-import { Media, SlideContent, Story, StoryStep, Theme } from '@prisma/client'
+import {
+  Media,
+  Site,
+  SlideContent,
+  Story,
+  StoryStep,
+  Theme,
+} from '@prisma/client'
 import logoNoText from '@/assets/logos/logo_no_text.png'
 import bfdwConnectLogo from '@/assets/images/logo/bfdw-connect-logo.png'
 import { getS3Image } from '@/src/helper/getS3Image'
@@ -23,12 +30,25 @@ export function getGalleryCardSize(viewportWidth: number) {
   return { width, height }
 }
 
-// Stories are colored by their topic area, gray if they have none.
-export function getStoryAccent(story?: {
-  theme?: Theme | null
-  topic?: string | null
-}) {
-  return getTopicColor(story?.topic)
+const DEFAULT_ACCENT = '#18325b'
+
+// Stories are colored by their topic area. Without one they are gray on BFDW
+// and use their theme color on other sites.
+export function getStoryAccent(
+  story:
+    | {
+        theme?: Theme | null
+        topic?: string | null
+      }
+    | undefined,
+  site: Site,
+) {
+  const topicColor = getTopicColor(story?.topic, site)
+  if (topicColor) {
+    return topicColor
+  }
+  const theme = story?.theme
+  return theme?.button_color || theme?.border || DEFAULT_ACCENT
 }
 
 type StepWithContent = StoryStep & { content: SlideContent[] }
@@ -138,8 +158,8 @@ export function GalleryStoryMarker({
     // only reload when the preview media changes
   }, [previewContent?.mediaId])
 
-  const accent = getStoryAccent(story)
   const isBfdwSite = useIsBfdwSite()
+  const accent = getStoryAccent(story, isBfdwSite ? Site.BFDW : Site.MAIN)
   const topic = getBfdwTopic(story.topic)
   const stationCount = story.steps?.length ?? 0
 
