@@ -19,6 +19,7 @@ import type mapstorySidebar from '../src/app/i18n/locales/en/mapstorySidebar.jso
 import type mapstoryCard from '../src/app/i18n/locales/en/mapstoryCard.json'
 import type settings from '../src/app/i18n/locales/en/settings.json'
 import type userSettingsForm from '../src/app/i18n/locales/en/userSettingsForm.json'
+import type userCookieConsentForm from '../src/app/i18n/locales/en/userCookieConsentForm.json'
 import type editMapstory from '../src/app/i18n/locales/en/editMapstory.json'
 import type login from '../src/app/i18n/locales/en/login.json'
 import type dashboardLayout from '../src/app/i18n/locales/en/dashboardLayout.json'
@@ -34,6 +35,11 @@ import type faq from '../src/app/i18n/locales/en/faq.json'
 import type about from '../src/app/i18n/locales/en/about.json'
 import type error from '../src/app/i18n/locales/en/error.json'
 import type stepSuggestions from '../src/app/i18n/locales/en/stepSuggestions.json'
+import type admin from '../src/app/i18n/locales/en/admin.json'
+import type translationRequests from '../src/app/i18n/locales/en/translationRequests.json'
+import type createMapstory from '../src/app/i18n/locales/en/createMapstory.json'
+import type communityStep from '../src/app/i18n/locales/en/communityStep.json'
+import type topics from '../src/app/i18n/locales/en/topics.json'
 
 interface I18nNamespaces {
   translation: typeof translation
@@ -48,6 +54,7 @@ interface I18nNamespaces {
   mapstoryCard: typeof mapstoryCard
   settings: typeof settings
   userSettingsForm: typeof userSettingsForm
+  userCookieConsentForm: typeof userCookieConsentForm
   editMapstory: typeof editMapstory
   login: typeof login
   dashboardLayout: typeof dashboardLayout
@@ -64,7 +71,12 @@ interface I18nNamespaces {
   manualsTab: typeof manualsTab
   error: typeof error
   stepSuggestions: typeof stepSuggestions
-  
+  admin: typeof admin
+  translationRequests: typeof translationRequests
+  createMapstory: typeof createMapstory
+  communityStep: typeof communityStep
+  topics: typeof topics
+
 }
 
 declare module 'i18next' {

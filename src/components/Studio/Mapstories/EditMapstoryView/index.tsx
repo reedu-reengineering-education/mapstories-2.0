@@ -14,6 +14,7 @@ import { Trans } from 'react-i18next'
 import { applyTheme } from '@/src/helper/applyTheme'
 import { Modal } from '@/src/components/Modal'
 import { Button } from '@/src/components/Elements/Button'
+import { useBreakpoint } from '@/src/lib/hooks/useBreakpoint'
 
 type EditMapstoryViewProps = {
   story: Story & {
@@ -27,8 +28,7 @@ export default function EditMapstoryView({ story }: EditMapstoryViewProps) {
   const [currentStep, setCurrentStep] = useState<StoryStep>()
 
   const path = usePathname()
-  const [windowWidth, setWindowWidth] = useState<number>(window.innerWidth)
-  const [windowHeight, setWindowHeight] = useState<number>(window.innerHeight)
+  const { width, height } = useBreakpoint()
   const [showSizeModal, setShowSizeModal] = useState<boolean>(false)
   const { story: currentStory } = useStory(story.id)
 
@@ -45,20 +45,28 @@ export default function EditMapstoryView({ story }: EditMapstoryViewProps) {
 
   useEffect(() => {
     const stepId = path?.split('/').at(-1)
-    const currentStep = currentStory?.steps?.find(s => s.id === stepId)
-    if (currentStep) {
-      setCurrentStep(currentStep)
-    } else {
+    const step = currentStory?.steps?.find(s => s.id === stepId)
+    if (step) {
+      setCurrentStep(step)
+    } else if (
+      !currentStep ||
+      !stepId ||
+      stepId === currentStory?.firstStepId
+    ) {
       setCurrentStep(currentStory?.firstStep)
     }
+    // otherwise the step was just created and the story is still revalidating:
+    // keep the current view instead of briefly falling back to the title step
   }, [path, currentStory])
 
   useEffect(() => {
     // if window size is below 800px display a message saying that the editor is not available on mobile
-    if (windowWidth < 800 || windowHeight < 400) {
+    if (width < 800 || height < 400) {
       setShowSizeModal(true)
+    } else {
+      setShowSizeModal(false)
     }
-  }, [windowWidth, windowHeight])
+  }, [width, height])
 
   if (!currentStory || !currentStep) {
     return (
