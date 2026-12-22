@@ -1,6 +1,8 @@
+import { getCurrentUser } from '@/src/lib/session'
 import { Metadata } from 'next/types'
 import { getStoryName } from '@/src/lib/getStoryName'
 import { db } from '@/src/lib/db'
+import { isBfdwGalleryLocked } from '@/src/lib/bfdwGallery.server'
 import { ViewerWrapper } from '@/src/components/Viewer/ViewerWrapper'
 
 export async function generateMetadata({
@@ -9,9 +11,6 @@ export async function generateMetadata({
   params: { slug: string; filter: string }
 }): Promise<Metadata> {
   const name = (await getStoryName(params.slug[0]))?.name
-
-  console.log('name', name)
-  console.log('slug', params.slug[0])
   return {
     title: name ?? params.slug.toString().split('-')[0],
     description:
@@ -43,6 +42,14 @@ const getMapstory = async (slug: string) => {
         },
       },
       theme: true,
+      group: {
+        include: {
+          stories: {
+            where: { visibility: 'PUBLIC' },
+            select: { id: true, slug: true, language: true },
+          },
+        },
+      },
     },
   })
 }
@@ -65,6 +72,14 @@ const getMapstoryWithFilter = async (slug: string, filterArray: string[]) => {
         },
       },
       theme: true,
+      group: {
+        include: {
+          stories: {
+            where: { visibility: 'PUBLIC' },
+            select: { id: true, slug: true, language: true },
+          },
+        },
+      },
     },
   })
   if (!unfilteredStory) {
@@ -88,6 +103,11 @@ const getMapstoryWithFilter = async (slug: string, filterArray: string[]) => {
 export default async function StoryPage({
   params: { slug, filter },
 }: StoryPageProps) {
+  if (await isBfdwGalleryLocked()) {
+    return null
+  }
+
+  const user = await getCurrentUser()
   const filterArray = filter.split('-')
   let story
   let tags: string[] = []
@@ -102,6 +122,7 @@ export default async function StoryPage({
 
   return (
     <ViewerWrapper
+      currentUserId={user?.id}
       filter={filter}
       slug={slug}
       story={story}

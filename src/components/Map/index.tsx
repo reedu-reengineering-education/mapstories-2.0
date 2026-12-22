@@ -8,7 +8,9 @@ import {
 } from 'react-map-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
 // import 'maplibre-gl/dist/maplibre-gl.css'
-import { forwardRef, useState } from 'react'
+import { forwardRef } from 'react'
+import { useBreakpoint } from '@/src/lib/hooks/useBreakpoint'
+import { useMapLanguage } from '@/src/lib/hooks/useMapLanguage'
 
 const Map = forwardRef<MapRef, MapProps>(
   (
@@ -17,8 +19,8 @@ const Map = forwardRef<MapRef, MapProps>(
     { children, mapStyle, fog = null, terrain = null, ...props },
     ref,
   ) => {
-    const [windowWidth, setWindowWidth] = useState<number>(window.innerWidth)
-    const [windowHeight, setWindowHeight] = useState<number>(window.innerHeight)
+    const { isDesktop } = useBreakpoint()
+    const language = useMapLanguage()
     return (
       <ReactMap
         // disable the default attribution
@@ -36,6 +38,7 @@ const Map = forwardRef<MapRef, MapProps>(
           latitude: 51.5,
           zoom: 3,
         }}
+        language={language}
         mapboxAccessToken={`${process.env.NEXT_PUBLIC_MAPBOX_TOKEN}`}
         // mapLib={maplibregl}
         mapStyle={mapStyle || 'mapbox://styles/mapbox/streets-v12'}
@@ -51,7 +54,7 @@ const Map = forwardRef<MapRef, MapProps>(
       >
         <AttributionControl
           customAttribution={
-            windowWidth > 820
+            isDesktop
               ? ` Designed by <a href="https://www.reedu.de">re:edu</a>   |   <a href="/de/impressum/">Imprint</a> | <a href="/de/privacy"> Privacy Policy </a> | ${
                   process.env.NEXT_PUBLIC_APP_VERSION || 'development'
                 }`
